@@ -130,33 +130,6 @@ if (mobileCta && heroEl && waitlistEl && 'IntersectionObserver' in window) {
   ).observe(waitlistEl);
 }
 
-// ---------- count-up stat numbers ----------
-// Animates each "A–Bg" stat from 0 once it scrolls into view. Triggers once.
-
-const statNumbers = document.querySelectorAll('.stat-number[data-count-a]');
-
-function animateStatNumber(el) {
-  const a = parseFloat(el.dataset.countA);
-  const b = parseFloat(el.dataset.countB);
-  const suffix = el.dataset.suffix || '';
-  const duration = 900;
-  const startTime = performance.now();
-
-  function tick(now) {
-    const p = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
-    const curA = Math.round(a * eased);
-    const curB = Math.round(b * eased);
-    el.textContent = `${curA}–${curB}${suffix}`;
-    if (p < 1) {
-      requestAnimationFrame(tick);
-    } else {
-      el.textContent = `${a}–${b}${suffix}`;
-    }
-  }
-
-  requestAnimationFrame(tick);
-}
 
 // ---------- hero carousel: dots + true infinite loop ----------
 // Only runs on mobile, where the carousel is the visible hero. Clones slide 1
@@ -232,6 +205,7 @@ document.querySelectorAll('.product-card').forEach((card) => {
         buttons.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         updateCardPrice(card);
+        if (row.dataset.group === 'flavour') updateCardArtwork(card, btn);
       });
     });
   });
@@ -243,6 +217,16 @@ function updateCardPrice(card) {
   if (sizeBtn && priceEl) {
     priceEl.textContent = '\u20B9' + sizeBtn.dataset.price;
   }
+}
+
+// Swaps the Powder card's pouch artwork between the plain and orange renders
+// when its flavour variant button is clicked.
+function updateCardArtwork(card, flavourBtn) {
+  const img = card.querySelector('.product-card-img[data-plain-src]');
+  if (!img) return;
+  const flavour = flavourBtn.dataset.flavour;
+  const src = flavour === 'orange' ? img.dataset.orangeSrc : img.dataset.plainSrc;
+  if (src) img.src = src;
 }
 
 function readCardSelection(card) {
@@ -516,25 +500,3 @@ if (checkoutForm) {
 }
 
 renderCart();
-
-if (statNumbers.length) {
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    // leave the static markup value as-is
-  } else {
-    statNumbers.forEach((el) => {
-      el.textContent = `0–0${el.dataset.suffix || ''}`;
-    });
-    const statObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateStatNumber(entry.target);
-            statObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    statNumbers.forEach((el) => statObserver.observe(el));
-  }
-}
