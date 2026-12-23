@@ -57,9 +57,15 @@
   <div class="wrap header-inner">
     <a href="#top" class="wordmark-link">
       <span class="wordmark">hunch</span>
-      <span class="wordmark-sub">fibre</span>
+      <span class="wordmark-sub">isabgol · fibre</span>
     </a>
-    <a href="#waitlist" class="nav-cta">get early access</a>
+    <div class="header-actions">
+      <a href="#products" class="nav-cta">shop now</a>
+      <button type="button" class="cart-toggle" id="cart-toggle" aria-haspopup="dialog" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="21" height="21"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -71,16 +77,16 @@
       <div class="hero-copy">
         <div class="brand-lockup">
           <span class="brand-lockup-name">hunch</span>
-          <span class="brand-lockup-sub">fibre</span>
+          <span class="brand-lockup-sub">isabgol · fibre</span>
         </div>
         <h1>one ingredient,<br>done right.</h1>
-        <p class="hero-tagline">A daily psyllium husk fibre supplement.</p>
+        <p class="hero-tagline">100% psyllium husk (isabgol) — whole or powder. Nothing else.</p>
 
         <p class="hero-gap">You track protein, calories and steps.<br>Fibre is the missing number.</p>
 
         <div class="hero-actions">
-          <a href="#waitlist" class="btn btn-primary">join the waitlist</a>
-          <span class="hero-note">no spam. just the drop date.</span>
+          <a href="#products" class="btn btn-primary">shop now</a>
+          <span class="hero-note">whole husk &amp; powder, in stock.</span>
         </div>
       </div>
       <div class="hero-visual" id="hero-visual">
@@ -99,11 +105,11 @@
             <div class="hero-brand-overlay">
               <div class="brand-lockup brand-lockup-light">
                 <span class="brand-lockup-name">hunch</span>
-                <span class="brand-lockup-sub">fibre</span>
+                <span class="brand-lockup-sub">isabgol · fibre</span>
               </div>
               <h1>one ingredient,<br>done right.</h1>
-              <p class="hero-tagline">A daily psyllium husk fibre supplement.</p>
-              <a href="#waitlist" class="btn btn-primary">join the waitlist</a>
+              <p class="hero-tagline">100% psyllium husk (isabgol) — whole or powder.</p>
+              <a href="#products" class="btn btn-primary">shop now</a>
             </div>
             <div class="hero-slide-caption">
               <strong class="hero-slide-problem">You track protein, calories and steps.</strong>
@@ -289,17 +295,6 @@
           <p>Made in India.</p>
         </div>
       </div>
-      <div class="solution-visual">
-        <figure class="product-figure">
-          <img
-            class="product-photo"
-            src="product-photo-crop.webp"
-            alt="hunch fibre pouch and single-serve stick pack, close crop"
-            width="750" height="970"
-            loading="lazy">
-          <figcaption class="preview-note">pack shown is a preview.</figcaption>
-        </figure>
-      </div>
     </div>
 
     <div class="wrap">
@@ -324,12 +319,81 @@
     </div>
   </section>
 
+  <!-- PRODUCTS -->
+  <section class="products reveal" id="products">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-dark">shop · ships in india</p>
+      <h2>pick your form.</h2>
+      <p class="lede">Same 100% psyllium husk (isabgol) either way. Whole husk, or finely milled powder — plain or orange.</p>
+
+      <div class="product-grid">
+
+        <!-- Whole Husk -->
+        <article class="product-card" data-product-id="whole-husk" data-product-name="hunch isabgol — whole husk">
+          <div class="product-card-visual" aria-hidden="true">
+            <span class="pouch-isabgol-tag">isabgol</span>
+            <span class="pouch-wordmark">hunch</span>
+            <span class="pouch-form">whole husk</span>
+          </div>
+          <h3 class="product-card-title">whole husk</h3>
+          <p class="product-card-desc">100% psyllium husk. Unflavoured. Nothing added.</p>
+
+          <div class="variant-row" data-group="size">
+            <span class="variant-label">size</span>
+            <div class="variant-group">
+              <button type="button" class="variant-btn is-active" data-price="249">100g</button>
+              <button type="button" class="variant-btn" data-price="899">500g</button>
+            </div>
+          </div>
+
+          <div class="product-card-footer">
+            <span class="product-price" data-price-display>&#8377;249</span>
+            <button type="button" class="btn btn-primary btn-add-cart">add to cart</button>
+          </div>
+        </article>
+
+        <!-- Powder -->
+        <article class="product-card" data-product-id="powder" data-product-name="hunch isabgol — powder">
+          <div class="product-card-visual" aria-hidden="true">
+            <span class="pouch-isabgol-tag">isabgol</span>
+            <span class="pouch-wordmark">hunch</span>
+            <span class="pouch-form">powder</span>
+          </div>
+          <h3 class="product-card-title">powder</h3>
+          <p class="product-card-desc">Finely milled psyllium husk powder. Mixes clean, no grit.</p>
+
+          <div class="variant-row" data-group="flavour">
+            <span class="variant-label">flavour</span>
+            <div class="variant-group">
+              <button type="button" class="variant-btn is-active" data-flavour="plain">plain</button>
+              <button type="button" class="variant-btn" data-flavour="orange">orange</button>
+            </div>
+          </div>
+          <div class="variant-row" data-group="size">
+            <span class="variant-label">size</span>
+            <div class="variant-group">
+              <button type="button" class="variant-btn is-active" data-price="279">100g</button>
+              <button type="button" class="variant-btn" data-price="999">500g</button>
+            </div>
+          </div>
+
+          <div class="product-card-footer">
+            <span class="product-price" data-price-display>&#8377;279</span>
+            <button type="button" class="btn btn-primary btn-add-cart">add to cart</button>
+          </div>
+        </article>
+
+      </div>
+      <p class="product-price-note">Prices shown are placeholders — update them in index.html before launch. Payment is confirmed manually (UPI/bank transfer) for now; card/UPI checkout at this page comes once Razorpay is wired in.</p>
+    </div>
+  </section>
+
   <!-- 4. WAITLIST CTA -->
   <section class="waitlist reveal" id="waitlist">
     <div class="wrap waitlist-inner">
-      <p class="eyebrow eyebrow-light">early access</p>
-      <h2><span class="word-reveal" style="--i:0">be</span> <span class="word-reveal" style="--i:1">first</span> <span class="word-reveal" style="--i:2">to</span> <span class="word-reveal" style="--i:3">close</span> <span class="word-reveal" style="--i:4">the</span> <span class="word-reveal" style="--i:5">gap.</span></h2>
-      <p class="lede lede-light">Ships soon. Get notified first — plus early pricing.</p>
+      <p class="eyebrow eyebrow-light">what's next</p>
+      <h2><span class="word-reveal" style="--i:0">chia</span> <span class="word-reveal" style="--i:1">and</span> <span class="word-reveal" style="--i:2">ashwagandha</span> <span class="word-reveal" style="--i:3">are</span> <span class="word-reveal" style="--i:4">next.</span></h2>
+      <p class="lede lede-light">Whole husk and powder are in stock now — <a href="#products" style="color:inherit;text-decoration:underline;">shop them above</a>. Get notified when the next single-ingredient drop lands.</p>
 
       <div id="waitlist-signup">
         <form id="waitlist-form" class="waitlist-form" action="https://formspree.io/f/xvkggezn" method="POST">
@@ -379,7 +443,86 @@
 </footer>
 
 <div class="mobile-cta-bar" id="mobile-cta">
-  <a href="#waitlist" class="btn btn-primary">join the waitlist</a>
+  <a href="#products" class="btn btn-primary">shop now</a>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay" hidden></div>
+<aside class="cart-drawer" id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="Your cart">
+  <div class="cart-drawer-header">
+    <h3>your cart</h3>
+    <button type="button" class="drawer-close" id="cart-close" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+  <div class="cart-drawer-footer" id="cart-footer" hidden>
+    <div class="cart-subtotal-row">
+      <span>subtotal</span>
+      <span id="cart-subtotal">&#8377;0</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-block" id="cart-checkout-btn">checkout</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-overlay" id="checkout-overlay" hidden></div>
+<div class="checkout-modal" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="cart-drawer-header">
+    <h3>checkout</h3>
+    <button type="button" class="drawer-close" id="checkout-close" aria-label="Close checkout">&times;</button>
+  </div>
+
+  <div id="checkout-signup">
+    <div class="checkout-order-summary" id="checkout-summary"></div>
+
+    <form id="checkout-form" class="checkout-form" action="https://formspree.io/f/YOUR_ORDER_FORM_ID" method="POST">
+      <label class="checkout-field">
+        <span>full name</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label class="checkout-field">
+        <span>phone</span>
+        <input type="tel" name="phone" required autocomplete="tel">
+      </label>
+      <label class="checkout-field">
+        <span>email</span>
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label class="checkout-field">
+        <span>address</span>
+        <textarea name="address" rows="2" required autocomplete="street-address"></textarea>
+      </label>
+      <div class="checkout-field-row">
+        <label class="checkout-field">
+          <span>city</span>
+          <input type="text" name="city" required autocomplete="address-level2">
+        </label>
+        <label class="checkout-field">
+          <span>state</span>
+          <input type="text" name="state" required autocomplete="address-level1">
+        </label>
+        <label class="checkout-field">
+          <span>pincode</span>
+          <input type="text" name="pincode" required autocomplete="postal-code" inputmode="numeric">
+        </label>
+      </div>
+
+      <input type="hidden" name="order_items" id="order-items-field">
+      <input type="hidden" name="order_total" id="order-total-field">
+      <input type="hidden" name="_subject" value="New hunch order">
+      <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <p class="checkout-payment-note">Online payment isn't wired up yet — once you place the order, we'll contact you directly within a few hours to confirm payment (UPI/bank transfer) and shipping before anything ships.</p>
+
+      <p id="checkout-status" class="form-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary btn-block">place order</button>
+    </form>
+  </div>
+
+  <div class="checkout-thanks" id="checkout-thanks" hidden tabindex="-1">
+    <p class="thanks-title">order received.</p>
+    <p class="thanks-body">We'll reach out shortly to confirm payment and shipping details.</p>
+  </div>
 </div>
 
 <script src="script.js"></script>

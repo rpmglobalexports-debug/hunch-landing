@@ -222,6 +222,301 @@ if (heroCarousel && heroDotsWrap && isMobileHero) {
   );
 }
 
+// ---------- product variant selection ----------
+
+document.querySelectorAll('.product-card').forEach((card) => {
+  card.querySelectorAll('.variant-row').forEach((row) => {
+    const buttons = row.querySelectorAll('.variant-btn');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        updateCardPrice(card);
+      });
+    });
+  });
+});
+
+function updateCardPrice(card) {
+  const sizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
+  const priceEl = card.querySelector('[data-price-display]');
+  if (sizeBtn && priceEl) {
+    priceEl.textContent = '\u20B9' + sizeBtn.dataset.price;
+  }
+}
+
+function readCardSelection(card) {
+  const productId = card.dataset.productId;
+  const productName = card.dataset.productName;
+  const sizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
+  const flavourBtn = card.querySelector('.variant-row[data-group="flavour"] .variant-btn.is-active');
+  const price = sizeBtn ? parseFloat(sizeBtn.dataset.price) : 0;
+  const sizeLabel = sizeBtn ? sizeBtn.textContent.trim() : '';
+  const flavourLabel = flavourBtn ? flavourBtn.textContent.trim() : '';
+  const variantLabel = flavourLabel ? `${flavourLabel} \u00b7 ${sizeLabel}` : sizeLabel;
+  const variantKey = flavourLabel ? `${flavourLabel}-${sizeLabel}` : sizeLabel;
+  return { productId, productName, variantKey, variantLabel, price };
+}
+
+// ---------- cart (localStorage-backed; no backend) ----------
+
+const CART_KEY = 'hunch_cart';
+
+function getCart() {
+  try {
+    const raw = localStorage.getItem(CART_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch (err) {}
+}
+
+function addToCart(selection) {
+  const cart = getCart();
+  const existing = cart.find(
+    (item) => item.productId === selection.productId && item.variantKey === selection.variantKey
+  );
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...selection, qty: 1 });
+  }
+  saveCart(cart);
+  renderCart();
+}
+
+function changeQty(index, delta) {
+  const cart = getCart();
+  if (!cart[index]) return;
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCart(cart);
+  renderCart();
+}
+
+function removeFromCart(index) {
+  const cart = getCart();
+  cart.splice(index, 1);
+  saveCart(cart);
+  renderCart();
+}
+
+function cartTotal(cart) {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+const cartItemsEl = document.getElementById('cart-items');
+const cartEmptyEl = document.getElementById('cart-empty');
+const cartFooterEl = document.getElementById('cart-footer');
+const cartSubtotalEl = document.getElementById('cart-subtotal');
+const cartCountEl = document.getElementById('cart-count');
+
+function renderCart() {
+  const cart = getCart();
+
+  if (cartCountEl) {
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartCountEl.textContent = String(count);
+    cartCountEl.hidden = count === 0;
+  }
+
+  if (!cartItemsEl) return;
+
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = '';
+    if (cartEmptyEl) cartEmptyEl.hidden = false;
+    if (cartFooterEl) cartFooterEl.hidden = true;
+    return;
+  }
+
+  if (cartEmptyEl) cartEmptyEl.hidden = true;
+  if (cartFooterEl) cartFooterEl.hidden = false;
+
+  cartItemsEl.innerHTML = cart
+    .map((item, i) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <span class="cart-item-name">${item.productName}</span>
+          <span class="cart-item-variant">${item.variantLabel}</span>
+          <div class="cart-item-qty">
+            <button type="button" class="qty-btn" data-qty-minus="${i}" aria-label="Decrease quantity">&minus;</button>
+            <span>${item.qty}</span>
+            <button type="button" class="qty-btn" data-qty-plus="${i}" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div class="cart-item-right">
+          <span class="cart-item-price">\u20B9${item.price * item.qty}</span>
+          <button type="button" class="cart-item-remove" data-remove="${i}">remove</button>
+        </div>
+      </div>
+    `)
+    .join('');
+
+  if (cartSubtotalEl) cartSubtotalEl.textContent = '\u20B9' + cartTotal(cart);
+
+  cartItemsEl.querySelectorAll('[data-qty-plus]').forEach((btn) => {
+    btn.addEventListener('click', () => changeQty(parseInt(btn.dataset.qtyPlus, 10), 1));
+  });
+  cartItemsEl.querySelectorAll('[data-qty-minus]').forEach((btn) => {
+    btn.addEventListener('click', () => changeQty(parseInt(btn.dataset.qtyMinus, 10), -1));
+  });
+  cartItemsEl.querySelectorAll('[data-remove]').forEach((btn) => {
+    btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.remove, 10)));
+  });
+}
+
+document.querySelectorAll('.btn-add-cart').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.product-card');
+    if (!card) return;
+    addToCart(readCardSelection(card));
+    openCart();
+  });
+});
+
+// ---------- cart drawer open/close ----------
+
+const cartOverlay = document.getElementById('cart-overlay');
+const cartDrawer = document.getElementById('cart-drawer');
+const cartToggleBtn = document.getElementById('cart-toggle');
+const cartCloseBtn = document.getElementById('cart-close');
+
+function openCart() {
+  renderCart();
+  if (cartOverlay) cartOverlay.hidden = false;
+  if (cartDrawer) cartDrawer.hidden = false;
+}
+
+function closeCart() {
+  if (cartOverlay) cartOverlay.hidden = true;
+  if (cartDrawer) cartDrawer.hidden = true;
+}
+
+if (cartToggleBtn) cartToggleBtn.addEventListener('click', openCart);
+if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
+
+// ---------- checkout modal ----------
+
+const checkoutOverlay = document.getElementById('checkout-overlay');
+const checkoutModal = document.getElementById('checkout-modal');
+const checkoutCloseBtn = document.getElementById('checkout-close');
+const checkoutSummaryEl = document.getElementById('checkout-summary');
+const checkoutForm = document.getElementById('checkout-form');
+const checkoutStatus = document.getElementById('checkout-status');
+const checkoutSignupBlock = document.getElementById('checkout-signup');
+const checkoutThanksBlock = document.getElementById('checkout-thanks');
+const orderItemsField = document.getElementById('order-items-field');
+const orderTotalField = document.getElementById('order-total-field');
+const cartCheckoutBtn = document.getElementById('cart-checkout-btn');
+
+function openCheckout() {
+  const cart = getCart();
+  if (cart.length === 0) return;
+
+  if (checkoutSummaryEl) {
+    checkoutSummaryEl.innerHTML =
+      cart
+        .map(
+          (item) => `
+        <div class="checkout-line">
+          <span>${item.productName} \u2014 ${item.variantLabel} &times; ${item.qty}</span>
+          <span>\u20B9${item.price * item.qty}</span>
+        </div>
+      `
+        )
+        .join('') +
+      `<div class="checkout-line checkout-total-line"><span>total</span><span>\u20B9${cartTotal(cart)}</span></div>`;
+  }
+
+  if (orderItemsField) {
+    orderItemsField.value = cart
+      .map((item) => `${item.productName} - ${item.variantLabel} x${item.qty} (\u20B9${item.price * item.qty})`)
+      .join('; ');
+  }
+  if (orderTotalField) orderTotalField.value = '\u20B9' + cartTotal(cart);
+
+  closeCart();
+  if (checkoutOverlay) checkoutOverlay.hidden = false;
+  if (checkoutModal) checkoutModal.hidden = false;
+  if (checkoutSignupBlock) checkoutSignupBlock.hidden = false;
+  if (checkoutThanksBlock) checkoutThanksBlock.hidden = true;
+}
+
+function closeCheckout() {
+  if (checkoutOverlay) checkoutOverlay.hidden = true;
+  if (checkoutModal) checkoutModal.hidden = true;
+}
+
+if (cartCheckoutBtn) cartCheckoutBtn.addEventListener('click', openCheckout);
+if (checkoutCloseBtn) checkoutCloseBtn.addEventListener('click', closeCheckout);
+if (checkoutOverlay) checkoutOverlay.addEventListener('click', closeCheckout);
+
+if (checkoutForm) {
+  checkoutForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const endpoint = checkoutForm.getAttribute('action') || '';
+    if (endpoint.includes('YOUR_ORDER_FORM_ID')) {
+      if (checkoutStatus) {
+        checkoutStatus.classList.add('is-error');
+        checkoutStatus.textContent = "checkout isn't wired up yet — add your Formspree endpoint in index.html.";
+      }
+      return;
+    }
+
+    const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    if (checkoutStatus) {
+      checkoutStatus.classList.remove('is-error');
+      checkoutStatus.textContent = 'placing order\u2026';
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(checkoutForm),
+      });
+
+      if (res.ok) {
+        try {
+          if (typeof window.fbq === 'function') window.fbq('track', 'Purchase');
+        } catch (trackErr) {}
+        checkoutForm.reset();
+        if (checkoutStatus) checkoutStatus.textContent = '';
+        if (checkoutSignupBlock) checkoutSignupBlock.hidden = true;
+        if (checkoutThanksBlock) {
+          checkoutThanksBlock.hidden = false;
+          checkoutThanksBlock.focus();
+        }
+        saveCart([]);
+        renderCart();
+      } else if (checkoutStatus) {
+        checkoutStatus.classList.add('is-error');
+        checkoutStatus.textContent = 'something went wrong \u2014 try again in a bit.';
+      }
+    } catch (err) {
+      if (checkoutStatus) {
+        checkoutStatus.classList.add('is-error');
+        checkoutStatus.textContent = 'something went wrong \u2014 check your connection and try again.';
+      }
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
+renderCart();
+
 if (statNumbers.length) {
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     // leave the static markup value as-is
