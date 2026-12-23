@@ -244,16 +244,26 @@ a { color: inherit; }
   overflow: hidden;
 }
 
-.hero-photo {
+.hero-photo-duo {
   display: none;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 62% 45%;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding: 24px;
 }
 
-.is-desktop-hero .hero-photo {
+.is-desktop-hero .hero-photo-duo {
+  display: flex;
+}
+
+.hero-photo {
   display: block;
+  width: 48%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 /* ---------- mobile hero carousel ---------- */

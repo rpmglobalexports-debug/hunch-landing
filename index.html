@@ -90,12 +90,10 @@
         </div>
       </div>
       <div class="hero-visual" id="hero-visual">
-        <img
-          class="hero-photo"
-          id="hero-static-photo"
-          data-src="pouch-whole-husk.webp"
-          alt="Hunch Isabgol whole husk pouch with measuring scoop, 500g"
-          width="576" height="802">
+        <div class="hero-photo-duo" id="hero-photo-duo">
+          <img class="hero-photo" data-src="pouch-whole-husk.webp" alt="Hunch Isabgol whole husk pouch with measuring scoop, 500g" width="576" height="802">
+          <img class="hero-photo" data-src="pouch-powder-orange.webp" alt="Hunch Isabgol powder pouch, orange flavour, with measuring scoop, 500g" width="544" height="796">
+        </div>
 
         <div class="hero-carousel" id="hero-carousel">
           <div class="hero-slide">
@@ -156,8 +154,9 @@
           img.src = img.getAttribute('data-src');
         });
       } else {
-        var staticImg = document.getElementById('hero-static-photo');
-        staticImg.src = staticImg.getAttribute('data-src');
+        heroVisual.querySelectorAll('.hero-photo-duo img[data-src]').forEach(function (img) {
+          img.src = img.getAttribute('data-src');
+        });
       }
       heroVisual.classList.add(isMobile ? 'is-mobile-hero' : 'is-desktop-hero');
     })();
