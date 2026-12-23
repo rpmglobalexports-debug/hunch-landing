@@ -250,7 +250,7 @@ a { color: inherit; }
   height: 100%;
   align-items: center;
   justify-content: center;
-  gap: 2%;
+  gap: 16px;
   padding: 24px;
 }
 
@@ -262,6 +262,7 @@ a { color: inherit; }
   display: block;
   flex: 1 1 0;
   min-width: 0;
+  max-width: 260px;
   height: 100%;
   object-fit: contain;
   object-position: center;
@@ -1279,6 +1280,23 @@ a { color: inherit; }
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+}
+
+.pack-note {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(28, 25, 18, 0.62);
+  color: var(--cream);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+
+.pack-note[hidden] {
+  display: none;
 }
 
 .product-card-title {

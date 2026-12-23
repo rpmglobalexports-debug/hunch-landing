@@ -206,10 +206,23 @@ document.querySelectorAll('.product-card').forEach((card) => {
         btn.classList.add('is-active');
         updateCardPrice(card);
         if (row.dataset.group === 'flavour') updateCardArtwork(card, btn);
+        if (row.dataset.group === 'size') updateCardPackNote(card, btn);
       });
     });
   });
+  // Set the pack-size note correctly for whichever size button starts active.
+  const activeSizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
+  if (activeSizeBtn) updateCardPackNote(card, activeSizeBtn);
 });
+
+// The product photo always shows the 500g pack. Flag it when a smaller
+// size is selected, so the pack size shown never silently misleads.
+function updateCardPackNote(card, sizeBtn) {
+  const note = card.querySelector('[data-pack-note]');
+  if (!note) return;
+  const isFiveHundred = sizeBtn.textContent.trim() === '500g';
+  note.hidden = isFiveHundred;
+}
 
 function updateCardPrice(card) {
   const sizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
