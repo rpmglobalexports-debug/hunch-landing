@@ -205,24 +205,12 @@ document.querySelectorAll('.product-card').forEach((card) => {
         buttons.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         updateCardPrice(card);
-        if (row.dataset.group === 'flavour') updateCardArtwork(card, btn);
-        if (row.dataset.group === 'size') updateCardPackNote(card, btn);
+        updateCardArtwork(card);
       });
     });
   });
-  // Set the pack-size note correctly for whichever size button starts active.
-  const activeSizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
-  if (activeSizeBtn) updateCardPackNote(card, activeSizeBtn);
+  updateCardArtwork(card);
 });
-
-// The product photo always shows the 500g pack. Flag it when a smaller
-// size is selected, so the pack size shown never silently misleads.
-function updateCardPackNote(card, sizeBtn) {
-  const note = card.querySelector('[data-pack-note]');
-  if (!note) return;
-  const isFiveHundred = sizeBtn.textContent.trim() === '500g';
-  note.hidden = isFiveHundred;
-}
 
 function updateCardPrice(card) {
   const sizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
@@ -232,14 +220,38 @@ function updateCardPrice(card) {
   }
 }
 
-// Swaps the Powder card's pouch artwork between the plain and orange renders
-// when its flavour variant button is clicked.
-function updateCardArtwork(card, flavourBtn) {
-  const img = card.querySelector('.product-card-img[data-plain-src]');
-  if (!img) return;
-  const flavour = flavourBtn.dataset.flavour;
-  const src = flavour === 'orange' ? img.dataset.orangeSrc : img.dataset.plainSrc;
-  if (src) img.src = src;
+// Picks the right pack photo for a card from whichever combination of
+// flavour and size is currently selected. Every size has its own real
+// photo (a 100g pack looks visibly smaller and is labelled 100 G, not a
+// 500g pack relabelled), so there's nothing to reconcile after this picks
+// the matching image.
+function updateCardArtwork(card) {
+  const sizeBtn = card.querySelector('.variant-row[data-group="size"] .variant-btn.is-active');
+  const size = sizeBtn && sizeBtn.textContent.trim() === '500g' ? '500' : '100';
+
+  // Whole Husk: one image per size, no flavour.
+  const singleImg = card.querySelector('.product-card-img[data-size100-src]');
+  if (singleImg) {
+    const src = size === '500' ? singleImg.dataset.size500Src : singleImg.dataset.size100Src;
+    if (src) singleImg.src = src;
+    return;
+  }
+
+  // Powder: one image per flavour x size combination.
+  const comboImg = card.querySelector('.product-card-img[data-plain100-src]');
+  if (comboImg) {
+    const flavourBtn = card.querySelector('.variant-row[data-group="flavour"] .variant-btn.is-active');
+    const flavour = flavourBtn && flavourBtn.dataset.flavour === 'orange' ? 'orange' : 'plain';
+    const key = flavour + '-' + size; // e.g. "plain-100", "orange-500"
+    const srcMap = {
+      'plain-100': comboImg.dataset.plain100Src,
+      'plain-500': comboImg.dataset.plain500Src,
+      'orange-100': comboImg.dataset.orange100Src,
+      'orange-500': comboImg.dataset.orange500Src,
+    };
+    const src = srcMap[key];
+    if (src) comboImg.src = src;
+  }
 }
 
 function readCardSelection(card) {
