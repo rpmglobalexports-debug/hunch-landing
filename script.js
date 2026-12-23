@@ -104,13 +104,15 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 const mobileCta = document.getElementById('mobile-cta');
 const heroEl = document.querySelector('.hero');
 const waitlistEl = document.getElementById('waitlist');
+const productsEl = document.getElementById('products');
 
 if (mobileCta && heroEl && waitlistEl && 'IntersectionObserver' in window) {
   let heroVisible = true;
   let waitlistVisible = false;
+  let productsVisible = false;
 
   const syncBar = () => {
-    mobileCta.classList.toggle('is-shown', !heroVisible && !waitlistVisible);
+    mobileCta.classList.toggle('is-shown', !heroVisible && !waitlistVisible && !productsVisible);
   };
 
   new IntersectionObserver(
@@ -128,6 +130,16 @@ if (mobileCta && heroEl && waitlistEl && 'IntersectionObserver' in window) {
     },
     { threshold: 0.15 }
   ).observe(waitlistEl);
+
+  if (productsEl) {
+    new IntersectionObserver(
+      ([entry]) => {
+        productsVisible = entry.isIntersecting;
+        syncBar();
+      },
+      { threshold: 0.15 }
+    ).observe(productsEl);
+  }
 }
 
 
@@ -525,3 +537,53 @@ if (checkoutForm) {
 }
 
 renderCart();
+
+// ---------- mobile product carousel: dots sync with swipe ----------
+// Desktop uses the plain 2-column grid (untouched); this only runs where the
+// CSS has switched .product-grid into a horizontal scroll-snap row.
+
+const productGrid = document.getElementById('product-grid');
+const productDotsWrap = document.getElementById('product-carousel-dots');
+
+if (productGrid && productDotsWrap) {
+  const productCards = Array.from(productGrid.querySelectorAll('.product-card'));
+  const productDots = Array.from(productDotsWrap.querySelectorAll('.dot'));
+
+  const setActiveDot = (index) => {
+    productDots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+  };
+
+  productDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const i = Number(dot.dataset.index);
+      const card = productCards[i];
+      if (card) {
+        const gridRect = productGrid.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const delta = (cardRect.left + cardRect.width / 2) - (gridRect.left + gridRect.width / 2);
+        productGrid.scrollTo({ left: productGrid.scrollLeft + delta, behavior: 'smooth' });
+      }
+    });
+  });
+
+  let scrollTimeout;
+  productGrid.addEventListener('scroll', () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      const gridRect = productGrid.getBoundingClientRect();
+      const gridCenter = gridRect.left + gridRect.width / 2;
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+      productCards.forEach((card, i) => {
+        const cardRect = card.getBoundingClientRect();
+        const cardCenter = cardRect.left + cardRect.width / 2;
+        const distance = Math.abs(cardCenter - gridCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = i;
+        }
+      });
+      setActiveDot(closestIndex);
+    }, 80);
+  });
+}

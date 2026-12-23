@@ -107,9 +107,11 @@
                 <span class="brand-lockup-name">Hunch</span>
                 <span class="brand-lockup-sub">Isabgol · Fibre</span>
               </div>
-              <h1>One ingredient.<br>Nothing else.</h1>
-              <p class="hero-tagline">100% psyllium husk (isabgol) — whole husk or powder.</p>
-              <a href="#products" class="btn btn-primary">View products</a>
+            </div>
+            <div class="hero-slide-caption">
+              <strong class="hero-slide-problem">Most diets fall short on fibre.</strong>
+              <span class="hero-slide-solution">Hunch closes that gap with one ingredient.</span>
+              <a href="#products" class="btn btn-primary hero-slide-cta">View products</a>
             </div>
           </div>
           <div class="hero-slide">
@@ -302,7 +304,7 @@
       <h2>Pick your form.</h2>
       <p class="lede">Same 100% psyllium husk (isabgol) either way. Whole husk, or finely milled powder — plain or orange.</p>
 
-      <div class="product-grid">
+      <div class="product-grid" id="product-grid">
 
         <!-- Whole Husk -->
         <article class="product-card" data-product-id="whole-husk" data-product-name="Hunch Isabgol — Whole Husk">
@@ -355,6 +357,10 @@
           </div>
         </article>
 
+      </div>
+      <div class="product-carousel-dots" id="product-carousel-dots" aria-hidden="true">
+        <button type="button" class="dot is-active" data-index="0" aria-label="Whole Husk"></button>
+        <button type="button" class="dot" data-index="1" aria-label="Powder"></button>
       </div>
       <p class="product-price-note">Prices shown are placeholders — update them in index.html before launch. Payment is confirmed manually (UPI or bank transfer) for now; card/UPI checkout here comes once Razorpay is wired in.</p>
     </div>
