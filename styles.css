@@ -262,8 +262,8 @@ a { color: inherit; }
   height: 100%;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 24px;
+  gap: 4px;
+  padding: 12px;
 }
 
 .is-desktop-hero .hero-photo-duo {
@@ -274,7 +274,7 @@ a { color: inherit; }
   display: block;
   flex: 1 1 0;
   min-width: 0;
-  max-width: 260px;
+  max-width: 340px;
   height: 100%;
   object-fit: contain;
   object-position: center;
