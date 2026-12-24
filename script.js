@@ -205,6 +205,47 @@ if (heroCarousel && heroDotsWrap && isMobileHero) {
     },
     { passive: true }
   );
+
+  // ---------- autoplay ----------
+  // Advances one slide at a time; the scrollend handler above makes the loop
+  // invisible. Stops for good at the first manual touch/drag or dot click -
+  // once someone is actually engaging with it, autoplay should get out of
+  // the way rather than fight them. Off entirely for reduced-motion users.
+  if (realCount > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const AUTOPLAY_MS = 5500;
+    let autoplayTimer = null;
+    let autoplayStopped = false;
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function startAutoplay() {
+      if (autoplayStopped || document.hidden) return;
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        const w = heroCarousel.clientWidth || 1;
+        heroCarousel.scrollTo({ left: heroCarousel.scrollLeft + w, behavior: 'smooth' });
+      }, AUTOPLAY_MS);
+    }
+
+    function haltAutoplayForGood() {
+      autoplayStopped = true;
+      stopAutoplay();
+    }
+
+    heroCarousel.addEventListener('pointerdown', haltAutoplayForGood, { passive: true });
+    dots.forEach((dot) => dot.addEventListener('click', haltAutoplayForGood));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+
+    startAutoplay();
+  }
 }
 
 // ---------- product variant selection ----------
