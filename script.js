@@ -212,7 +212,7 @@ if (heroCarousel && heroDotsWrap && isMobileHero) {
   // once someone is actually engaging with it, autoplay should get out of
   // the way rather than fight them. Off entirely for reduced-motion users.
   if (realCount > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const AUTOPLAY_MS = 5500;
+    const AUTOPLAY_MS = 4000;
     let autoplayTimer = null;
     let autoplayStopped = false;
 
