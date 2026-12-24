@@ -109,6 +109,17 @@ a { color: inherit; }
   text-decoration: none;
 }
 
+.wordmark-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wordmark-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
 .wordmark {
   font-family: 'Space Grotesk', 'Arial', sans-serif;
   font-size: 1.5rem;
