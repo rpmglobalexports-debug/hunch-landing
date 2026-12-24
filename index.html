@@ -6,9 +6,9 @@
 <meta name="google-site-verification" content="ouLN7t8RuWNjYvLWiJv9gjbAxulXbAYbhhp-htbUQAw">
 <title>Hunch — Psyllium Husk (Isabgol) Fibre Supplement</title>
 
-<!-- Google Analytics (GA4): swap YOUR_GA4_ID for the real Measurement ID (format G-XXXXXXXXXX). Stays off until you do. -->
+<!-- Google Analytics (GA4): swap YOUR_GA4_ID for the real Measurement ID (format G-XXXXXXXXXX). Only runs once cookie consent is given — see the consent banner script near the end of <body>. -->
 <script>
-  (function () {
+  window.__hunchLoadGA = function () {
     var GA_ID = 'YOUR_GA4_ID';
     if (GA_ID.indexOf('YOUR_') === 0) return;
     var s = document.createElement('script');
@@ -19,7 +19,7 @@
     function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', GA_ID);
-  })();
+  };
 </script>
 <meta name="description" content="Hunch makes single-ingredient supplements, starting with fibre. 100% psyllium husk (isabgol) — whole husk or powder, unflavoured or orange — manufactured in a BRCGS, GMP and ISO-certified facility in Gujarat, India.">
 
@@ -45,9 +45,9 @@
 
 <link rel="stylesheet" href="styles.css?v=20261223">
 
-<!-- Meta Pixel: swap YOUR_PIXEL_ID for the real ID. Stays off (no requests) until you do. -->
+<!-- Meta Pixel: swap YOUR_PIXEL_ID for the real ID. Only runs once cookie consent is given — see the consent banner script near the end of <body>. -->
 <script>
-  (function () {
+  window.__hunchLoadPixel = function () {
     var PIXEL_ID = 'YOUR_PIXEL_ID';
     if (PIXEL_ID.indexOf('YOUR_') === 0) return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -57,7 +57,7 @@
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID);
     fbq('track', 'PageView');
-  })();
+  };
 </script>
 </head>
 <body>
@@ -526,6 +526,49 @@
   </div>
 </div>
 
+<div class="cookie-banner" id="cookie-banner" hidden>
+  <p class="cookie-text">We use cookies for basic analytics (Google Analytics, Meta Pixel) to see what's working on this page. No ad targeting, no data sold. <a href="#" id="cookie-learn-more">Learn more</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost btn-small" id="cookie-decline">Decline</button>
+    <button type="button" class="btn btn-primary btn-small" id="cookie-accept">Accept</button>
+  </div>
+</div>
+
 <script src="script.js?v=20261223"></script>
+<script>
+  (function () {
+    var KEY = 'hunch_cookie_consent';
+    var banner = document.getElementById('cookie-banner');
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+
+    function loadTrackers() {
+      if (window.__hunchLoadGA) window.__hunchLoadGA();
+      if (window.__hunchLoadPixel) window.__hunchLoadPixel();
+    }
+
+    if (stored === 'accepted') {
+      loadTrackers();
+    } else if (stored !== 'declined') {
+      // No choice recorded yet — ask.
+      if (banner) banner.hidden = false;
+    }
+    // stored === 'declined': do nothing, no trackers, no banner.
+
+    if (banner) {
+      var acceptBtn = document.getElementById('cookie-accept');
+      var declineBtn = document.getElementById('cookie-decline');
+      if (acceptBtn) acceptBtn.addEventListener('click', function () {
+        try { localStorage.setItem(KEY, 'accepted'); } catch (e) {}
+        loadTrackers();
+        banner.hidden = true;
+      });
+      if (declineBtn) declineBtn.addEventListener('click', function () {
+        try { localStorage.setItem(KEY, 'declined'); } catch (e) {}
+        banner.hidden = true;
+      });
+    }
+  })();
+</script>
 </body>
 </html>
