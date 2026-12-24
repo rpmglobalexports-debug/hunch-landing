@@ -799,6 +799,17 @@ a { color: inherit; }
   margin: 0;
 }
 
+.coa-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--cream-alt);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  max-width: 48ch;
+}
+
 .solution-visual {
   display: flex;
   justify-content: center;
@@ -1748,4 +1759,24 @@ a { color: inherit; }
   .cookie-actions {
     justify-content: flex-end;
   }
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin: 2px 0 10px;
+}
+
+.footer-legal a {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.footer-legal a:hover {
+  opacity: 1;
+  text-decoration: underline;
 }
