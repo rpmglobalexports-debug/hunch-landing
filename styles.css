@@ -446,9 +446,20 @@ a { color: inherit; }
   max-width: 34ch;
 }
 
-.hero-slide-cta {
-  margin-top: 8px;
-  align-self: flex-start;
+.hero-carousel-cta {
+  display: none;
+}
+
+.is-mobile-hero .hero-carousel-cta {
+  display: flex;
+  justify-content: center;
+  padding: 16px 20px 2px;
+}
+
+.is-mobile-hero .hero-carousel-cta .btn {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
 }
 
 .is-mobile-hero .hero-carousel-dots {
