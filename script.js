@@ -56,6 +56,7 @@ form.addEventListener('submit', async function (e) {
       // Tracking must never turn a successful signup into an error message.
       try {
         if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'waitlist' });
       } catch (trackErr) {}
       form.reset();
       status.textContent = '';
@@ -542,6 +543,9 @@ if (checkoutForm) {
       checkoutStatus.textContent = 'placing order\u2026';
     }
 
+    // Captured before the cart is cleared below, so the event still has a value.
+    const orderValue = cartTotal(getCart());
+
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -552,6 +556,11 @@ if (checkoutForm) {
       if (res.ok) {
         try {
           if (typeof window.fbq === 'function') window.fbq('track', 'Purchase');
+          // Named order_submitted, not purchase: payment here is confirmed manually
+          // (UPI/bank transfer) after this form is sent, not completed at submit time.
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'order_submitted', { currency: 'INR', value: orderValue });
+          }
         } catch (trackErr) {}
         checkoutForm.reset();
         if (checkoutStatus) checkoutStatus.textContent = '';
@@ -628,3 +637,14 @@ if (productGrid && productDotsWrap) {
     }, 80);
   });
 }
+
+// ---------- GA4: view-products CTA clicks ----------
+// Lightweight funnel signal — how many visitors move from hero/nav toward the
+// products section, regardless of whether they go on to add to cart.
+document.querySelectorAll('a[href="#products"]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', 'view_products_cta');
+    } catch (err) {}
+  });
+});
